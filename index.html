@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nandhini foundation • Blood Donation, Free Food & Medical Help</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./script.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js" defer crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js" defer crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js" defer crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer crossorigin="anonymous"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #14b8a6;
+      --dark: #1e293b;
+      --light: #f1f5f9;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #ffffff; color: var(--dark); overflow-x: hidden; }
+
+    .navbar { transition: all 0.3s ease; }
+    .navbar.scrolled { background-color: rgba(255, 255, 255, 0.98); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+
+    .hero { height: 100vh; position: relative; overflow: hidden; perspective: 1000px; }
+    .hero-content { z-index: 10; will-change: transform; }
+    .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; overflow: hidden; }
+
+    .circle { position: absolute; border-radius: 50%; background: rgba(37, 99, 235, 0.1); animation: float 6s ease-in-out infinite; filter: blur(20px); will-change: transform; }
+    .circle-1 { top: 10%; left: 10%; width: 16rem; height: 16rem; }
+    .circle-2 { bottom: 15%; right: 15%; width: 20rem; height: 20rem; }
+    .circle-3 { top: 30%; right: 20%; width: 24rem; height: 24rem; }
+
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+    .card { transition: all 0.3s ease; transform: translateY(20px); opacity: 0; }
+    .card.animate { transform: translateY(0); opacity: 1; }
+
+    .counter-box { transition: all 0.5s ease; }
+    .counter { font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; }
+
+    .gallery-item { cursor: pointer; transition: all 0.3s ease; overflow: hidden; }
+    .gallery-item img { transition: all 0.5s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .donate-btn { position: relative; overflow: hidden; z-index: 1; }
+    .donate-btn::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, var(--primary), var(--secondary)); z-index: -1; opacity: 0; transition: all 0.3s ease; }
+    .donate-btn:hover::before { opacity: 1; }
+
+    .form-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+    .footer-link:hover { color: var(--secondary); }
+  </style>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="navbar fixed w-full z-50 py-4">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <div class="flex items-center">
+        <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold text-xl mr-3">NF</div>
+        <h1 class="text-2xl font-bold text-blue-600">Nandhini <span class="text-teal-500">foundation</span></h1>
+      </div>
+
+      <nav class="hidden md:block">
+        <ul class="flex space-x-8">
+          <li><a href="#home" class="font-medium text-gray-700 hover:text-blue-600 transition-colors">Home</a></li>
+          <li><a href="#about" class="font-medium text-gray-700 hover:text-blue-600 transition-colors">About</a></li>
+          <li><a href="#events" class="font-medium text-gray-700 hover:text-blue-600 transition-colors">Events</a></li>
+          <li><a href="#gallery" class="font-medium text-gray-700 hover:text-blue-600 transition-colors">Gallery</a></li>
+          <li><a href="#join" class="font-medium text-gray-700 hover:text-blue-600 transition-colors">Join</a></li>
+          <li><a href="#donate" class="font-medium text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors">Donate</a></li>
+        </ul>
+      </nav>
+
+      <button class="md:hidden text-gray-700 focus:outline-none" aria-label="Open menu">
+        <i class="fas fa-bars text-2xl"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero flex items-center justify-center text-center relative">
+    <div class="hero-bg">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <div class="circle circle-3"></div>
+    </div>
+
+    <div class="hero-content container mx-auto px-4 z-10">
+      <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-6">
+        Together for <span class="text-blue-600">Health</span> & Hope
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+        Community-powered medical help: blood donations, free food, emergency aid, and healthcare access for all.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#donate" class="px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl">
+          Become a Donor
+        </a>
+        <a href="#events" class="px-8 py-3 bg-white text-blue-600 border border-blue-600 font-medium rounded-lg hover:bg-gray-50 transition-colors shadow-lg hover:shadow-xl">
+          Upcoming Drives
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="counter-box p-6 text-center">
+          <div class="text-4xl md:text-5xl font-bold text-blue-600 mb-2 counter" data-target="52000">0</div>
+          <p class="text-gray-600">Meals Served</p>
+        </div>
+        <div class="counter-box p-6 text-center">
+          <div class="text-4xl md:text-5xl font-bold text-blue-600 mb-2 counter" data-target="8700">0</div>
+          <p class="text-gray-600">Blood Units Collected</p>
+        </div>
+        <div class="counter-box p-6 text-center">
+          <div class="text-4xl md:text-5xl font-bold text-blue-600 mb-2 counter" data-target="240">0</div>
+          <p class="text-gray-600">Medical Camps</p>
+        </div>
+        <div class="counter-box p-6 text-center">
+          <div class="text-4xl md:text-5xl font-bold text-blue-600 mb-2 counter" data-target="15">0</div>
+          <p class="text-gray-600">Years of Service</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="py-20">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1400&auto=format&fit=crop" alt="Volunteer nurse comforting a patient in a community medical outreach" class="rounded-lg shadow-xl w-full" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+        </div>
+        <div class="md:w-1/2">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">About Nandhini foundation</h2>
+          <p class="text-gray-600 mb-4">We are a community-first NGO delivering life-saving support through blood donation drives, free medical camps, and community kitchens. Our mission is simple: ensure dignity, nutrition, and healthcare access for everyone.</p>
+          <p class="text-gray-600 mb-6">With thousands of volunteers and partners, we organize events that bring doctors, donors, and neighbors together—because health is a human right.</p>
+          <div class="flex flex-wrap gap-6">
+            <div class="flex items-start">
+              <div class="text-blue-600 mr-3 mt-1"><i class="fas fa-circle-check text-xl"></i></div>
+              <div>
+                <h3 class="font-medium text-gray-800">Transparent Impact</h3>
+                <p class="text-gray-600 text-sm">Track donations, events, and beneficiaries</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="text-blue-600 mr-3 mt-1"><i class="fas fa-circle-check text-xl"></i></div>
+              <div>
+                <h3 class="font-medium text-gray-800">Volunteer-Led</h3>
+                <p class="text-gray-600 text-sm">Local champions driving local change</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="text-blue-600 mr-3 mt-1"><i class="fas fa-circle-check text-xl"></i></div>
+              <div>
+                <h3 class="font-medium text-gray-800">Medical Partners</h3>
+                <p class="text-gray-600 text-sm">Hospitals and labs ensuring safety</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Slider -->
+  <section id="events" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Upcoming Drives & Camps</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Join our next blood donation drives, free health check-ups, and food distribution events.</p>
+      </div>
+      <div class="swiper event-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="rounded-xl overflow-hidden shadow-lg bg-white">
+              <img src="https://images.unsplash.com/photo-1624454002448-0f9616c1b1a8?q=80&w=1400&auto=format&fit=crop" alt="Blood donation volunteers in a community hall" class="w-full h-64 object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+              <div class="p-6">
+                <h3 class="text-xl font-bold text-gray-800">Citywide Blood Drive</h3>
+                <p class="text-gray-600 mt-2">Saturday, Community Hall • 9:00 AM – 4:00 PM</p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="rounded-xl overflow-hidden shadow-lg bg-white">
+              <img src="https://images.unsplash.com/photo-1587502537665-3e8a52ea1a30?q=80&w=1400&auto=format&fit=crop" alt="Doctors providing free health checkups" class="w-full h-64 object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+              <div class="p-6">
+                <h3 class="text-xl font-bold text-gray-800">Free Medical Camp</h3>
+                <p class="text-gray-600 mt-2">Sunday, Riverside Clinic • 10:00 AM – 3:00 PM</p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="rounded-xl overflow-hidden shadow-lg bg-white">
+              <img src="https://images.unsplash.com/photo-1584269600899-290ae1fe10b3?q=80&w=1400&auto=format&fit=crop" alt="Volunteers serving hot meals" class="w-full h-64 object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+              <div class="p-6">
+                <h3 class="text-xl font-bold text-gray-800">Community Kitchen</h3>
+                <p class="text-gray-600 mt-2">Daily, Central Park • 12:30 PM – 2:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Programs</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Focused initiatives designed for immediate relief and long-term health outcomes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow tilt-card" data-tilt data-tilt-max="8" data-tilt-speed="400">
+          <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 mb-6 text-2xl">
+            <i class="fas fa-tint"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Blood Donation</h3>
+          <p class="text-gray-600 mb-4">Safe, certified drives collecting blood to support hospitals and emergency needs.</p>
+          <a href="#events" class="text-blue-600 font-medium inline-flex items-center">Find a Drive<i class="fas fa-arrow-right ml-2"></i></a>
+        </div>
+
+        <div class="card bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow tilt-card" data-tilt data-tilt-max="8" data-tilt-speed="400">
+          <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 mb-6 text-2xl">
+            <i class="fas fa-stethoscope"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Free Medical Camps</h3>
+          <p class="text-gray-600 mb-4">Check-ups, diagnostics, and medicine distribution for underserved neighborhoods.</p>
+          <a href="#events" class="text-blue-600 font-medium inline-flex items-center">See Schedule<i class="fas fa-arrow-right ml-2"></i></a>
+        </div>
+
+        <div class="card bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow tilt-card" data-tilt data-tilt-max="8" data-tilt-speed="400">
+          <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 mb-6 text-2xl">
+            <i class="fas fa-bowl-food"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Community Kitchens</h3>
+          <p class="text-gray-600 mb-4">Nutritious hot meals, daily. No questions asked. Dignity and care for all.</p>
+          <a href="#donate" class="text-blue-600 font-medium inline-flex items-center">Support Meals<i class="fas fa-arrow-right ml-2"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">In Action</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Real moments from our drives, clinics, and kitchens making a difference.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="gallery-item rounded-lg overflow-hidden shadow-md hover:shadow-lg">
+          <img src="https://images.unsplash.com/photo-1576765607924-b0a3b1c67e4c?q=80&w=1400&auto=format&fit=crop" alt="Donor giving blood while a nurse monitors the process" class="w-full h-64 object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+        </div>
+        <div class="gallery-item rounded-lg overflow-hidden shadow-md hover:shadow-lg">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1400&auto=format&fit=crop" alt="Healthcare worker providing support in an outreach camp" class="w-full h-64 object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+        </div>
+        <div class="gallery-item rounded-lg overflow-hidden shadow-md hover:shadow-lg">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1400&auto=format&fit=crop" alt="Volunteers coordinating supplies for food distribution" class="w-full h-64 object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+        </div>
+        <div class="gallery-item rounded-lg overflow-hidden shadow-md hover:shadow-lg">
+          <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=1400&auto=format&fit=crop" alt="Chef preparing large pots of food for the community" class="w-full h-64 object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+        </div>
+        <div class="gallery-item rounded-lg overflow-hidden shadow-md hover:shadow-lg">
+          <img src="https://images.unsplash.com/photo-1513194979-2f3e1f1a47ee?q=80&w=1400&auto=format&fit=crop" alt="Doctor taking blood pressure at a free clinic" class="w-full h-64 object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+        </div>
+        <div class="gallery-item rounded-lg overflow-hidden shadow-md hover:shadow-lg">
+          <img src="https://images.unsplash.com/photo-1494390248081-4e521a5940db?q=80&w=1400&auto=format&fit=crop" alt="Community members sharing a meal outdoors" class="w-full h-64 object-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="#events" class="inline-block px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg">View Upcoming Events</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Us Section -->
+  <section id="join" class="py-20 bg-blue-600 text-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Join Our Movement</h2>
+        <p class="text-lg mb-8 opacity-90">Donate blood, volunteer at events, cook meals, or offer medical expertise—there's a role for everyone.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm">
+            <div class="w-14 h-14 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4 mx-auto">
+              <i class="fas fa-hand-holding-medical text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Donate Blood</h3>
+            <p class="text-sm opacity-80">Register once, get notified for compatible requests.</p>
+          </div>
+          <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm">
+            <div class="w-14 h-14 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4 mx-auto">
+              <i class="fas fa-user-nurse text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Medical Volunteer</h3>
+            <p class="text-sm opacity-80">Doctors, nurses, lab techs—your skills save lives.</p>
+          </div>
+          <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm">
+            <div class="w-14 h-14 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4 mx-auto">
+              <i class="fas fa-utensils text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Kitchen Crew</h3>
+            <p class="text-sm opacity-80">Help cook and serve hot meals with kindness.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-2xl mx-auto">
+          <h3 class="text-2xl font-bold text-gray-800 mb-6">Get Started Today</h3>
+          <form>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label for="name" class="block text-gray-700 text-sm font-medium mb-2">Full Name</label>
+                <input type="text" id="name" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500">
+              </div>
+              <div>
+                <label for="email" class="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
+                <input type="email" id="email" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500">
+              </div>
+              <div>
+                <label for="phone" class="block text-gray-700 text-sm font-medium mb-2">Phone Number</label>
+                <input type="tel" id="phone" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500">
+              </div>
+              <div>
+                <label for="interest" class="block text-gray-700 text-sm font-medium mb-2">How would you like to help?</label>
+                <select id="interest" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500">
+                  <option value="">Select an option</option>
+                  <option value="blood">Blood Donation</option>
+                  <option value="medical">Medical Volunteer</option>
+                  <option value="kitchen">Community Kitchen</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-6">
+              <label for="message" class="block text-gray-700 text-sm font-medium mb-2">Tell us about yourself</label>
+              <textarea id="message" rows="4" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500"></textarea>
+            </div>
+            <button type="submit" class="w-full donate-btn px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
+              Submit Application
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donation Section -->
+  <section id="donate" class="py-20">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row">
+        <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Your Support Changes Lives</h2>
+          <p class="text-gray-600 mb-6">Every contribution fuels life-saving initiatives—from blood bags and testing kits to fresh ingredients for community meals. Give once or monthly to sustain ongoing programs.</p>
+
+          <div class="mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">What your donation can provide:</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start"><i class="fas fa-check-circle text-blue-600 mt-1 mr-2"></i><span class="text-gray-600">$25 – Nutritional meal kits for 5 people</span></li>
+              <li class="flex items-start"><i class="fas fa-check-circle text-blue-600 mt-1 mr-2"></i><span class="text-gray-600">$50 – Medical supplies for a mini-camp</span></li>
+              <li class="flex items-start"><i class="fas fa-check-circle text-blue-600 mt-1 mr-2"></i><span class="text-gray-600">$100 – Lab screening for blood safety</span></li>
+              <li class="flex items-start"><i class="fas fa-check-circle text-blue-600 mt-1 mr-2"></i><span class="text-gray-600">$500 – Sponsor a full-day medical outreach</span></li>
+            </ul>
+          </div>
+
+          <div class="p-6 bg-blue-50 rounded-lg border border-blue-100">
+            <h4 class="text-lg font-bold text-blue-800 mb-3">Monthly Giving</h4>
+            <p class="text-blue-800 mb-4">Join our Sustainers Club to power consistent, predictable impact all year round.</p>
+            <a href="#donate" class="inline-block px-6 py-2 bg-white text-blue-600 border border-blue-600 font-medium rounded-lg hover:bg-blue-50 transition-colors">Learn More</a>
+          </div>
+        </div>
+
+        <div class="md:w-1/2">
+          <div class="bg-white rounded-xl shadow-xl p-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Make a Donation</h3>
+            <form>
+              <div class="mb-6">
+                <label class="block text-gray-700 text-sm font-medium mb-3">Donation Amount</label>
+                <div class="grid grid-cols-3 gap-3 mb-4">
+                  <button type="button" class="donation-amount py-2 border border-gray-300 rounded-lg font-medium hover:border-blue-500 hover:text-blue-600">$25</button>
+                  <button type="button" class="donation-amount py-2 border border-gray-300 rounded-lg font-medium hover:border-blue-500 hover:text-blue-600">$50</button>
+                  <button type="button" class="donation-amount py-2 border border-gray-300 rounded-lg font-medium hover:border-blue-500 hover:text-blue-600">$100</button>
+                  <button type="button" class="donation-amount py-2 border border-gray-300 rounded-lg font-medium hover:border-blue-500 hover:text-blue-600">$250</button>
+                  <button type="button" class="donation-amount py-2 border border-gray-300 rounded-lg font-medium hover:border-blue-500 hover:text-blue-600">$500</button>
+                  <button type="button" class="donation-amount py-2 border border-gray-300 rounded-lg font-medium hover:border-blue-500 hover:text-blue-600">$1000</button>
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
+                  <input type="text" placeholder="Other amount" class="form-input w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500">
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <label class="block text-gray-700 text-sm font-medium mb-3">Donation Type</label>
+                <div class="flex items-center space-x-4">
+                  <label class="inline-flex items-center"><input type="radio" class="form-radio text-blue-600" name="donation_type" checked><span class="ml-2 text-gray-700">One-time</span></label>
+                  <label class="inline-flex items-center"><input type="radio" class="form-radio text-blue-600" name="donation_type"><span class="ml-2 text-gray-700">Monthly</span></label>
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <label for="dedication" class="block text-gray-700 text-sm font-medium mb-2">Dedication (optional)</label>
+                <input type="text" id="dedication" placeholder="In honor/memory of someone" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500">
+              </div>
+
+              <div class="mb-6">
+                <label for="comment" class="block text-gray-700 text-sm font-medium mb-2">Comment (optional)</label>
+                <textarea id="comment" rows="2" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500"></textarea>
+              </div>
+
+              <button type="submit" class="w-full donate-btn px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl">Donate Now</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Impact Stories</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Families fed, lives saved, communities strengthened.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white p-8 rounded-xl shadow-md">
+          <div class="flex items-center mb-4">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="Portrait of Aisha, a mother who received free meals and healthcare" class="w-16 h-16 rounded-full object-cover mr-4" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+            <div>
+              <h4 class="font-bold text-gray-800">Aisha</h4>
+              <p class="text-sm text-gray-600">Community Kitchen Beneficiary</p>
+            </div>
+          </div>
+          <p class="text-gray-600">“With Nandhini foundation meals, I could focus on my children’s health. Their dignity-first approach changed our lives.”</p>
+          <div class="mt-4 flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </div>
+
+        <div class="bg-white p-8 rounded-xl shadow-md">
+          <div class="flex items-center mb-4">
+            <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?q=80&w=200&auto=format&fit=crop" alt="Portrait of Dr. Kumar, a volunteer physician at medical camps" class="w-16 h-16 rounded-full object-cover mr-4" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous">
+            <div>
+              <h4 class="font-bold text-gray-800">Dr. Kumar</h4>
+              <p class="text-sm text-gray-600">Volunteer Physician</p>
+            </div>
+          </div>
+          <p class="text-gray-600">“These camps bridge gaps in care. With organized donors and supplies, we deliver real outcomes every week.”</p>
+          <div class="mt-4 flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="py-20 bg-blue-600 text-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Stay Connected</h2>
+        <p class="text-lg mb-8 opacity-90">Get alerts for donation requests, event updates, and impact reports.</p>
+        <form class="max-w-xl mx-auto">
+          <div class="flex flex-col sm:flex-row gap-4">
+            <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-lg focus:outline-none text-gray-800">
+            <button type="submit" class="px-6 py-3 bg-white text-blue-600 font-medium rounded-lg hover:bg-gray-100 transition-colors whitespace-nowrap">Subscribe</button>
+          </div>
+          <p class="text-sm opacity-75 mt-3">We respect your privacy. Unsubscribe at any time.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-lg font-bold text-white mb-4">Nandhini foundation</h3>
+          <p class="text-sm mb-4">Blood, food, and medical support—powered by people like you.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-bold text-white mb-4">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="#home" class="footer-link text-sm hover:text-white transition-colors">Home</a></li>
+            <li><a href="#about" class="footer-link text-sm hover:text-white transition-colors">About</a></li>
+            <li><a href="#events" class="footer-link text-sm hover:text-white transition-colors">Events</a></li>
+            <li><a href="#join" class="footer-link text-sm hover:text-white transition-colors">Volunteer</a></li>
+            <li><a href="#donate" class="footer-link text-sm hover:text-white transition-colors">Donate</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-bold text-white mb-4">Programs</h3>
+          <ul class="space-y-2">
+            <li><a href="#events" class="footer-link text-sm hover:text-white transition-colors">Blood Drives</a></li>
+            <li><a href="#events" class="footer-link text-sm hover:text-white transition-colors">Medical Camps</a></li>
+            <li><a href="#gallery" class="footer-link text-sm hover:text-white transition-colors">Community Kitchens</a></li>
+            <li><a href="#gallery" class="footer-link text-sm hover:text-white transition-colors">Impact Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-bold text-white mb-4">Contact Us</h3>
+          <address class="not-italic text-sm">
+            <div class="mb-2"><i class="fas fa-map-marker-alt mr-2 text-teal-400"></i>124 Bridge Street, Hopeville, HV 10101</div>
+            <div class="mb-2"><i class="fas fa-phone-alt mr-2 text-teal-400"></i>(555) 123-4567</div>
+            <div class="mb-2"><i class="fas fa-envelope mr-2 text-teal-400"></i>hello@nandhinifoundation.org</div>
+          </address>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-xs text-gray-500 mb-4 md:mb-0">© 2025 Nandhini foundation. All Rights Reserved.</p>
+        <div class="flex space-x-6">
+          <a href="#" class="text-xs text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="text-xs text-gray-500 hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="text-xs text-gray-500 hover:text-white transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try { if (window.gsap && window.ScrollTrigger) { gsap.registerPlugin(ScrollTrigger); } } catch(e) { /* no-op */ }
+
+      // Navbar scroll effect
+      const navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled');
+      });
+
+      // Counters on reveal
+      const counters = document.querySelectorAll('.counter');
+      const speed = 200;
+      counters.forEach(counter => {
+        const updateCount = () => {
+          const target = +counter.getAttribute('data-target');
+          const count = +counter.innerText;
+          const increment = Math.max(1, Math.floor(target / speed));
+          if (count < target) { counter.innerText = Math.min(target, count + increment); requestAnimationFrame(updateCount); }
+          else counter.innerText = target;
+        };
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { updateCount(); observer.unobserve(entries[0].target); }
+          });
+          observer.observe(counter);
+        } else {
+          updateCount();
+        }
+      });
+
+      // Card reveal on scroll
+      document.querySelectorAll('.card').forEach((card, index) => {
+        gsap.fromTo(card, { opacity: 0, y: 50 }, {
+          opacity: 1, y: 0, duration: 0.5, delay: index * 0.1,
+          scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
+          onComplete: () => card.classList.add('animate')
+        });
+      });
+
+      // Smooth scrolling for navigation links (safe for "#")
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const selector = this.getAttribute('href');
+          if (!selector || selector === '#') return;
+          const target = document.querySelector(selector);
+          if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+        });
+      });
+
+      // Swiper slider
+      if (window.Swiper) {
+        const swiper = new Swiper('.event-swiper', {
+          slidesPerView: 1,
+          spaceBetween: 24,
+          loop: true,
+          autoplay: { delay: 4000, disableOnInteraction: false },
+          pagination: { el: '.swiper-pagination', clickable: true },
+          breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+        });
+      }
+
+      // 3D tilt on program cards
+      if (window.VanillaTilt) { VanillaTilt.init(document.querySelectorAll('.tilt-card')); }
+
+      // Hero parallax on mouse move
+      const hero = document.querySelector('.hero');
+      const heroContent = document.querySelector('.hero-content');
+      const circles = document.querySelectorAll('.circle');
+      if (hero && heroContent && window.gsap) {
+        const moveContentX = gsap.quickTo(heroContent, 'x', { duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
+        const moveContentY = gsap.quickTo(heroContent, 'y', { duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
+        const rotateY = gsap.quickTo(heroContent, 'rotateY', { duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
+        const rotateX = gsap.quickTo(heroContent, 'rotateX', { duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
+        const circleSetters = Array.from(circles).map((c) => ({
+          x: gsap.quickTo(c, 'x', { duration: 0.6, ease: 'power3.out', overwrite: 'auto' }),
+          y: gsap.quickTo(c, 'y', { duration: 0.6, ease: 'power3.out', overwrite: 'auto' })
+        }));
+        hero.addEventListener('mousemove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width - 0.5;
+          const relY = (e.clientY - rect.top) / rect.height - 0.5;
+          moveContentX(relX * 20);
+          moveContentY(relY * 20);
+          rotateY(relX * 8);
+          rotateX(-relY * 8);
+          circleSetters.forEach((s, i) => { s.x(relX * (30 + i * 10)); s.y(relY * (30 + i * 10)); });
+        });
+        hero.addEventListener('mouseleave', () => {
+          gsap.to(heroContent, { x: 0, y: 0, rotateX: 0, rotateY: 0, duration: 0.8, ease: 'power3.out', overwrite: 'auto' });
+          circleSetters.forEach((s) => { s.x(0); s.y(0); });
+        });
+      }
+
+      // Donation amount selection UI
+      const amountButtons = document.querySelectorAll('.donation-amount');
+      amountButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          amountButtons.forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
